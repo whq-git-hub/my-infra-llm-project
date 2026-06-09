@@ -1,0 +1,22 @@
+export DOCKER_BUILDKIT=1
+
+DOCKER_CONFIG=~/.docker.proxy docker build \
+    --network=host \
+    --progress=plain \
+    --target build \
+    --build-arg CUDA_VERSION=12.8.1 \
+    --build-arg PYTHON_VERSION=3.12 \
+    --build-arg BUILD_BASE_IMAGE=nvidia/cuda:12.8.1-devel-ubuntu22.04 \
+    --build-arg FINAL_BASE_IMAGE=nvidia/cuda:12.8.1-base-ubuntu22.04 \
+    --build-arg PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple \
+    --build-arg UV_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple \
+    --build-arg PYTORCH_CUDA_INDEX_BASE_URL=https://download.pytorch.org/whl \
+    --build-arg torch_cuda_arch_list='8.9 12.0' \
+    --build-arg max_jobs=8 \
+    --build-arg nvcc_threads=1 \
+    --build-arg RUN_WHEEL_CHECK=false \
+    --build-arg http_proxy=http://127.0.0.1:7890 \
+    --build-arg https_proxy=http://127.0.0.1:7890 \
+    -t vllm-ds4-sm120-build:py312-cu128 \
+    -f docker/Dockerfile \
+    .
